@@ -16,6 +16,20 @@
 | [sandbox-quantum/switch](https://github.com/sandbox-quantum/switch) / [deepcoldy/botmux](https://github.com/deepcoldy/botmux) | 团队 IM 多 CLI 网关（5,028★ / 2,259★） | 把各家编程 CLI 接入 Slack / Discord / 飞书群聊协同 | 外部 IM 接入替代路线 |
 | [tokyoweb3/LazyGravity](https://github.com/tokyoweb3/LazyGravity) / [ardiannurcahya/antigravity-cli-telegram-bot](https://github.com/ardiannurcahya/antigravity-cli-telegram-bot) | 专用 AGY 遥控 Bot（244★ / 92★） | CDP 控屏或包装 `agy` CLI 供手机 Telegram/Discord 远程发指令 | 移动端遥控对照 |
 
+### 1.1 四家核心产品思想对照
+
+| 维度 | OpenAI Dots (+ Codex) | xAI Grok Bot | OpenMausBot | DS-Bot (DSH) |
+| --- | --- | --- | --- | --- |
+| **组织思想** | 单总管分层派单 | 横向专职花名册 | 花名册 + `Chief` 总管 | 花名册 + `Chief` 总管 |
+| **指挥对象** | Codex 编码线程 | 共享云电脑工具 | 多家 CLI 与云机 | 模型与本地 CLI |
+| **监督界面** | Activity 活动面板 | 联系人聊天流 | 房间屏幕 + 审批卡 | 群聊 + 共享任务板 |
+| **核心短板** | 封闭生态与黑盒向量记忆 | 锁定 xAI 云端 | 缺国内原生 IM 通道 | 无 OS 级强沙箱 |
+
+- **OpenAI Dots (+ Codex)** 走「减负分层」路线：只给用户一个全局总管分身，由总管自动判断何时新开或续接底层 Codex 编码线程，在 Activity 面板集中交账。
+- **xAI Grok Bot** 走「横向通讯录」路线：把 AI 拆成多个固定岗位的同事共用一台云电脑，用户自行挑选联系人对话。
+- **OpenMausBot** 走「重基建 + 混合调度」路线：兼采花名册与 `Chief of Staff` 总管，把 Antigravity / Claude / Codex 当成底层员工，重心押在 OS 级 `bubblewrap` 沙箱、凭据隔离与云桌面。
+- **DS-Bot (DSH)** 走「宿主内生 + 混合调度」路线：同样配 `Chief` 与群聊，依托 DeepSeek Harness 开源 Cordis 微内核，重心押在本地免费的共享任务板、独立 Cookie 浏览器与 8 通道 IM 开箱即用。
+
 ---
 
 ## 2. `OpenMausBot` 源码级架构拆解

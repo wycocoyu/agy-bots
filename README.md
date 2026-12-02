@@ -25,4 +25,5 @@ Then open **AGY Bots** from the Antigravity left sidebar or the side pane `+` me
 
 ## Architecture & References
 
-See [docs/REFERENCES.md](docs/REFERENCES.md) for the landscape comparison (`OpenMausBot`, `Codex Cloud / Dots`, `Claude Duet`, `Grok Bot`), `OpenMausBot`'s built-in Antigravity driver breakdown, and the scope boundaries for `agy-bots`.
+- [docs/DESIGN.md](docs/DESIGN.md) — v0.2 two-layer "Dots-for-AGY" architecture (top-level coordinator bot delegating to native Antigravity coding threads, Activity panel, handoff, and 3-tier behavior rules).
+- [docs/REFERENCES.md](docs/REFERENCES.md) — landscape comparison (`OpenMausBot`, `DS-Bot`, `Codex Cloud / Dots`, `Claude Duet`, `Grok Bot`), 8-point source breakdown, and scope boundaries.
