@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { mkdtemp, rm } from 'node:fs/promises';
+import { mkdtemp, rm, symlink } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import test from 'node:test';
@@ -85,5 +85,34 @@ test('MCP server exposes global/aux_pane tool metadata, HTML resource, and app C
   } finally {
     await client.close().catch(() => {});
     await rm(dataDir, { recursive: true, force: true });
+  }
+});
+
+test('MCP server launches cleanly when invoked via a symlinked plugin directory', async () => {
+  const tmpRoot = await mkdtemp(join(tmpdir(), 'agy-bots-sym-'));
+  const linkedPlugin = join(tmpRoot, 'agy-bots');
+  const dataDir = join(tmpRoot, 'data');
+  await symlink(process.cwd(), linkedPlugin);
+
+  const transport = new StdioClientTransport({
+    command: 'node',
+    args: [join(linkedPlugin, 'server', 'index.mjs'), '--data-dir', dataDir],
+    cwd: linkedPlugin,
+    env: {
+      ...process.env,
+      ANTIGRAVITY_LS_ADDRESS: '127.0.0.1:1',
+      ANTIGRAVITY_CSRF_TOKEN: 'invalid-test-token',
+      ANTIGRAVITY_APP_DATA_DIR: dataDir,
+    },
+  });
+
+  const client = new Client({ name: 'mcp-symlink-test', version: '0.1.0' });
+  try {
+    await client.connect(transport);
+    const toolsRes = await client.listTools();
+    assert.ok(toolsRes.tools.some((t) => t.name === 'open_agy_bots'));
+  } finally {
+    await client.close().catch(() => {});
+    await rm(tmpRoot, { recursive: true, force: true });
   }
 });

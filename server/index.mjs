@@ -1,3 +1,4 @@
+import { realpathSync } from 'node:fs';
 import { readFile } from 'node:fs/promises';
 import { homedir } from 'node:os';
 import { dirname, join } from 'node:path';
@@ -601,8 +602,16 @@ export function createAgyBotsServer({ dataDir, lsClient } = {}) {
   return server;
 }
 
-const isMain = process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1];
-if (isMain) {
+function isMainEntrypoint() {
+  if (!process.argv[1]) return false;
+  try {
+    return realpathSync(fileURLToPath(import.meta.url)) === realpathSync(process.argv[1]);
+  } catch {
+    return fileURLToPath(import.meta.url) === process.argv[1];
+  }
+}
+
+if (isMainEntrypoint()) {
   const { dataDir } = parseCliArgs(process.argv.slice(2));
   const server = createAgyBotsServer({ dataDir });
   const transport = new StdioServerTransport();
