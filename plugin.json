@@ -1,0 +1,7 @@
+{
+  "name": "agy-bots",
+  "displayName": "AGY Bots",
+  "version": "0.1.0",
+  "description": "Contact-roster style persistent AI bots with per-bot Markdown memory and native Antigravity Desktop conversations.",
+  "logo": "assets/logo.svg"
+}

@@ -1,0 +1,27 @@
+{
+  "name": "agy-bots",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Contact-roster style persistent AI bots for Antigravity Desktop with per-bot Markdown memory and native ConversationService integration.",
+  "scripts": {
+    "dev": "vite --config ui/vite.config.ts",
+    "build:ui": "vite build --config ui/vite.config.ts",
+    "build": "npm run build:ui",
+    "test": "node --test tests/*.test.mjs"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2"
+  },
+  "devDependencies": {
+    "@modelcontextprotocol/ext-apps": "^2.0.4",
+    "@types/react": "^19.1.0",
+    "@types/react-dom": "^19.1.0",
+    "@vitejs/plugin-react": "^4.3.4",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0",
+    "typescript": "^5.8.2",
+    "vite": "^6.2.0",
+    "vite-plugin-singlefile": "^2.2.0"
+  }
+}
