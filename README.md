@@ -22,3 +22,7 @@ Then open **AGY Bots** from the Antigravity left sidebar or the side pane `+` me
 
 - `npm run build` — build single-file MCP App bundle (`dist/ui/index.html`)
 - `npm test` — run unit and stdio MCP smoke tests
+
+## Architecture & References
+
+See [docs/REFERENCES.md](docs/REFERENCES.md) for the landscape comparison (`OpenMausBot`, `Codex Cloud / Dots`, `Claude Duet`, `Grok Bot`), `OpenMausBot`'s built-in Antigravity driver breakdown, and the scope boundaries for `agy-bots`.
