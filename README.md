@@ -13,7 +13,7 @@ Contact-roster style persistent AI bots embedded natively inside Antigravity Des
 ```bash
 npm install
 npm run build
-ln -s /Users/mac/Code/agy-bots ~/.gemini/config/plugins/agy-bots
+ln -s "$(pwd)" ~/.gemini/config/plugins/agy-bots
 ```
 
 Then open **AGY Bots** from the Antigravity left sidebar or the side pane `+` menu.
