@@ -11,6 +11,7 @@
 | **xAI Grok Bot** | 团队共享云电脑 Bot 花名册 | 命名角色同事共享云端环境与浏览器 | 联系人花名册 UI 源头 |
 | **Meta Muse / Manus Cue** | 个人云 VM / 自带号卡自主体 | 长驻后台执行日常与跨应用事务 | 消费级/全自主对照组 |
 | [milind-soni/OpenMausBot](https://github.com/milind-soni/OpenMausBot) | 开源桌面端 + 自托管中继（29.8k★，Apache-2.0，Fork 至 [wycocoyu/OpenMausBot](https://github.com/wycocoyu/OpenMausBot)） | **已内置完整 Google Antigravity 驱动**、三档算力（本机 / BYO-VPS / `boat.dev`）、`bubblewrap` 沙箱、审批流与无头 CLI | **头号开源架构标杆**（重型能力直接复用即可，不重造） |
+| [Fei-Craft/DS-Bot](https://github.com/Fei-Craft/DS-Bot) | DeepSeek Harness（DSH）插件 + 独立桌面端 + Docker（9,598★，Apache-2.0）；邻近有 `MJ-CJM/DSH-Bot`（140★）与 `kadaliao/dsh-bots`（76★） | 依托 DSH 开源 Cordis 微内核，原生整合主控 Chief、群聊 `@` 与共享任务板、私密 Bot、独立 Cookie 浏览器、Local Agents（含 Antigravity）、8 通道 IM 与 Noise IK 手机端 | **宿主内生型 Bot 标杆**（IM 通道与群聊任务板本地全开放） |
 | [Blackman99/deskfolk](https://github.com/Blackman99/deskfolk) | 多 CLI/ACP 任务看板桌面端（104★，MIT） | 统一调度 Claude Code、Codex、Grok、Antigravity、OpenCode、ZCode | 多引擎看板交互参考 |
 | [sandbox-quantum/switch](https://github.com/sandbox-quantum/switch) / [deepcoldy/botmux](https://github.com/deepcoldy/botmux) | 团队 IM 多 CLI 网关（5,028★ / 2,259★） | 把各家编程 CLI 接入 Slack / Discord / 飞书群聊协同 | 外部 IM 接入替代路线 |
 | [tokyoweb3/LazyGravity](https://github.com/tokyoweb3/LazyGravity) / [ardiannurcahya/antigravity-cli-telegram-bot](https://github.com/ardiannurcahya/antigravity-cli-telegram-bot) | 专用 AGY 遥控 Bot（244★ / 92★） | CDP 控屏或包装 `agy` CLI 供手机 Telegram/Discord 远程发指令 | 移动端遥控对照 |
@@ -50,7 +51,24 @@ Linux 托管环境下，每轮 Bot 执行（含派生 Shell 与 MCP 子进程）
 
 ---
 
-## 3. 对比矩阵：为什么「云机 + 沙箱 + 主动触发」才是分水岭
+## 3. `DS-Bot` 核心能力与 `OpenMausBot` 八项源码逐项核对
+
+围绕用户关注的 `Fei-Craft/DS-Bot` 8 项核心能力，逐项核对 `milind-soni/OpenMausBot` 源码与文档现状：
+
+| 能力项 | `Fei-Craft/DS-Bot` 实现 | `OpenMausBot` 源码核实结果 |
+| --- | --- | --- |
+| **1. 主控 Chief（拉群建队友）** | 内置 `Chief` 负责创建与管理成员、团队与群聊 | **已做**：`server/chief-of-staff.ts` 实现 `create_bot`、`coordinate_bots`、`list_team_library`，并内置防 `@everyone` 扇出机制 |
+| **2. 群聊 `@` 并行分工 + 共享任务板** | 全版本开放群聊 `@`、共享记忆、工作目录、`group_task` / `group_todo` 与 `/goal` | **半开放**：Rooms 与 `coordinate_bots` 全版本可用；**Team Board 任务板仅付费 Team Cloud 开放，本地与自托管返回 404**（`docs/team-board.md`） |
+| **3. 私密 Bot 隔离目录** | 独立工作目录、记忆与历史逻辑隔离，明确标注非 OS 沙箱 | **已做且更重**：Linux 托管环境提供真 OS 级 `bubblewrap` 沙箱与凭据遮罩（`docs/bot-box.md`）+ 工作区可见性控制（`server/bot-visibility.ts`） |
+| **4. 独立 Cookie 浏览器** | 每 Bot 独立浏览器，桌面端支持导入 Chrome/Edge/Safari/Brave/Arc/Firefox/Zen Cookie | **已做（无本机导入）**：每 Bot 独立 Chrome / Chrome for Testing profile（`server/bot-browser-profile.ts`、`docs/browser-packaging.md`），严格不触碰用户个人 Chrome profile |
+| **5. Local Agents（含 Antigravity CLI）** | 直连 Claude Code、Codex、Cursor、Antigravity 等本地 CLI（不混用团队共享工具） | **已做且更深**：接入全系 CLI，其中 Antigravity 单独做了 60+ 文件深度适配（`server/drivers/antigravity.ts`、独立 `GEMINI_HOME`、TCMalloc 适配） |
+| **6. 8 通道 IM（微信/飞书/钉钉/企微/QQ/TG/Discord/Slack）** | `Settings → Connect → IM` 原生内置 8 大 IM 通道 | **未做（明显短板）**：Slack 路由仅官方 Cloud 启用且本地/自托管返回 404（`docs/team-slack.md`），全仓无微信、飞书、钉钉、QQ、Telegram 原生接入（仅可借 Composio 工具或外接 `Bot API`） |
+| **7. 手机端到端加密直连** | Noise IK 加密出站直连（免公网 IP/端口） | **已做**：`openmausbot serve --relay` 走 MausBot Relay 端到端加密扫码配对（`docs/phone-relay-server.md`） |
+| **8. Docker 部署（NAS / Linux 合盖 24x7）** | 提供 `docker/README.md` 跑通服务端常驻 | **已做且带沙箱自检**：`docs/deploy-vps.md` + `deploy/install.sh` 自动配 Caddy、AppArmor、seccomp 与 `compose.box.yaml` 沙箱自检 |
+
+---
+
+## 4. 对比矩阵：为什么「云机 + 沙箱 + 主动触发」才是分水岭
 
 | 维度 | `agy-bots` v0.1（当前本地壳） | `OpenMausBot` + Antigravity 驱动 | `Codex Cloud` / `Dots` |
 | --- | --- | --- | --- |
@@ -64,11 +82,13 @@ Linux 托管环境下，每轮 Bot 执行（含派生 Shell 与 MCP 子进程）
 
 ---
 
-## 4. 终极判断：怎么做 AGY 的 Bot？到底有没有必要做？
+## 5. 终极判断：怎么做 AGY 的 Bot？到底有没有必要做？
 
 ### 结论 1：如果你的目标是「云机 + 24x7 巡检 + 多模型协同」，**0 必要自己从头做**
 
 `OpenMausBot` 已经把 **Google Antigravity 驱动（60+ 文件）**、**多账号 `GEMINI_HOME` 隔离**、**`bubblewrap` 沙箱**、**Cua 桌面控制** 与 **BYO-VPS Docker 隧道** 全套写完了。你真需要这套能力时，直接下载或运行 `OpenMausBot` 并选用 `Google Gemini (Antigravity)` 模型即可，自己再写一套纯属巨大沉没成本。
+
+> **AGY 内嵌对接技术边界（已源码核实）**：不能用原始 `<iframe>` 把 `OpenMausBot` 网页硬塞进 Antigravity 侧边栏，其 `server/static-files.ts` 第 22 行显式返回 `frame-ancestors 'none'` 与 `x-frame-options: DENY`。若需从 Antigravity 左侧栏控制部署在 VPS 上的 `OpenMausBot`，应保持 `agy-bots` 作为薄前端外壳，通过 `docs/bot-api.md`（`POST /hooks/api/bots/<botId>/messages`）对接远端引擎。
 
 ### 结论 2：`agy-bots` 内嵌插件唯一成立的窄定位
 
